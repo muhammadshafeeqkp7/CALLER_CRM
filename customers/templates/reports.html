@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block body %}
+<form class="row g-2 mb-3"><div class="col"><select class="form-select" name="period">{% for v, l in periods %}<option value="{{ v }}" {% if v == period %}selected{% endif %}>{{ l }}</option>{% endfor %}</select></div>
+<div class="col"><select class="form-select" name="agent"><option value="">All agents (calls)</option>{% for a in agents %}<option {% if a == agent %}selected{% endif %}>{{ a }}</option>{% endfor %}</select></div>
+<div class="col-auto"><button class="btn btn-primary">Show</button></div></form><p>From {{ start|date:"d M Y" }}</p>
+<div class="row">{% for label, value in totals %}<div class="col-6 col-md-3 mb-3"><div class="card p-3 text-center"><small>{{ label }}</small><h3>{{ value }}</h3></div></div>{% endfor %}</div>
+<div class="card p-3 mb-3 table-responsive"><h5>Agent report</h5><table class="table"><tr><th>Agent</th><th>Total</th><th>Incoming</th><th>Missed</th></tr>{% for a in by_agent %}<tr><td>{{ a.agent|default:"-" }}</td><td>{{ a.total }}</td><td>{{ a.incoming }}</td><td>{{ a.missed }}</td></tr>{% empty %}<tr><td colspan="4">No calls</td></tr>{% endfor %}</table></div>
+<div class="card p-3"><h5>Lead report (all time)</h5>{% for l in leads %}<div class="d-flex justify-content-between"><span>{{ l.status }}</span><b>{{ l.n }}</b></div>{% endfor %}</div>{% endblock %}

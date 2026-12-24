@@ -1,0 +1,5 @@
+Django==6.1.4
+tzdata
+whitenoise
+openpyxl
+gunicorn; sys_platform != "win32"

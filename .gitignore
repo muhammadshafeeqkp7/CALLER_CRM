@@ -1,0 +1,7 @@
+myvenv/
+__pycache__/
+api_key.txt
+db.sqlite3
+django_secret_key.txt
+staticfiles/
+errors.log

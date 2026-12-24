@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% block body %}
+{% if customer %}<div class="card mb-3 overflow-hidden">
+<div class="hero p-4 d-flex gap-3 align-items-center flex-wrap"><span class="avatar avatar-lg">{{ customer.name|slice:":1"|upper }}</span>
+<div><h3 class="mb-1">{{ customer.name }}</h3><div>+91 {{ customer.phone }}</div>
+<span class="badge text-bg-light">{{ customer.status }}</span> <span class="badge {% if customer.priority == 'High' %}text-bg-danger{% elif customer.priority == 'Medium' %}text-bg-warning{% else %}text-bg-secondary{% endif %}">{{ customer.priority }} priority</span></div></div>
+<div class="p-3 d-flex gap-2 flex-wrap"><a class="btn btn-success" href="tel:+91{{ customer.phone }}">📞 Open dialer</a>
+<form method="post" action="{% url 'click_to_call' customer.pk %}">{% csrf_token %}<button class="btn btn-outline-success">Click to call</button></form>
+<a class="btn btn-outline-success" href="https://wa.me/91{{ customer.phone }}" target="_blank" rel="noopener">WhatsApp</a>
+{% if customer.next_followup %}<form method="post" action="{% url 'followup_done' customer.pk %}">{% csrf_token %}<button class="btn btn-outline-primary">Follow-up done</button></form>{% endif %}
+{% if is_manager %}<form method="post" action="{% url 'customer_delete' customer.pk %}">{% csrf_token %}<button class="btn btn-outline-danger">Delete</button></form>{% endif %}</div>
+<div class="row g-3 px-4 pb-4 detail">{% for label, value in details %}<div class="col-6 col-md-3"><small>{{ label }}</small><b>{{ value|default:"-" }}</b></div>{% endfor %}
+<div class="col-12"><small>Notes</small>{{ customer.notes|default:"-"|linebreaksbr }}</div></div></div>{% endif %}
+<details class="card p-4 mb-3" {% if not customer or form.errors %}open{% endif %}><summary class="h5 mb-3">{% if customer %}Edit details{% else %}New customer{% endif %}</summary>
+<form method="post">{% csrf_token %}{% include "fields.html" with cols="col-md-6" %}<button class="btn btn-primary px-4">Save</button></form></details>
+{% if customer %}{% if enquiries %}<div class="card p-4 mb-3"><h5>Enquiry history</h5>{% for e in enquiries %}<div class="border-start border-3 border-primary ps-3 mb-2"><b>{{ e.pipeline }}</b> <span class="text-secondary">{{ e.date|date:"d M Y" }}</span><div>{{ e.status_then }}</div></div>{% endfor %}</div>{% endif %}
+<div class="card p-3 table-responsive"><h5>Call timeline</h5>{% include "calls.html" %}</div>{% endif %}{% endblock %}

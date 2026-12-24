@@ -1,0 +1,5 @@
+myvenv
+__pycache__
+*.txt
+!requirements.txt
+db.sqlite3
