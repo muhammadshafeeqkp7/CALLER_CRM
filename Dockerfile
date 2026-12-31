@@ -16,4 +16,4 @@ COPY . .
 
 RUN DJANGO_SECRET_KEY=build API_KEY=build python manage.py collectstatic --noinput
 
-CMD ["gunicorn", "caller_crm.wsgi:application", "--bind", "0.0.0.0:10000"]
+CMD ["sh", "-c", "python manage.py migrate && gunicorn caller_crm.wsgi:application --bind 0.0.0.0:$PORT"]
