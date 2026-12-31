@@ -16,7 +16,7 @@ def saved_key(name, size):
 SECRET_KEY = saved_key('DJANGO_SECRET_KEY', 50)
 CALL_API_KEY = saved_key('API_KEY', 16)
 DEBUG = env('DJANGO_DEBUG') == '1'
-ALLOWED_HOSTS = env('ALLOWED_HOSTS', '*').split(',')
+ALLOWED_HOSTS = ['*']
 CSRF_TRUSTED_ORIGINS = [x for x in env('CSRF_TRUSTED_ORIGINS', '').split(',') if x]
 INSTALLED_APPS = [f'django.contrib.{a}' for a in ('admin', 'auth', 'contenttypes', 'sessions', 'messages', 'staticfiles')]
 INSTALLED_APPS.insert(0, 'customers')  # our templates come before admin's
