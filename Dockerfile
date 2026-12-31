@@ -15,4 +15,4 @@ COPY . .
 
 RUN DJANGO_SECRET_KEY=build API_KEY=build python manage.py collectstatic --noinput
 
-CMD sh -c "python manage.py migrate && gunicorn caller_crm.wsgi:application --bind 0.0.0.0:$PORT"
+CMD sh -c "python manage.py migrate && python manage.py shell -c \"from django.contrib.auth import get_user_model; U=get_user_model(); U.objects.filter(username='admin').exists() or U.objects.create_superuser('admin','admin@example.com','ChangeMe123!')\" && gunicorn caller_crm.wsgi:application --bind 0.0.0.0:$PORT"
